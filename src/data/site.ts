@@ -10,10 +10,10 @@ export const site = {
     'Luigi Caloi is an Assistant Professor at Insper studying public and development economics: the design of transfer systems and industrial policies.',
   locale: 'en',
   // Search-engine ownership tokens (public by design). Google's came from the old Wix site;
-  // keep it so Search Console stays verified. Add Bing's msvalidate.01 here if needed.
+  // keep it so Search Console stays verified. Bing's is its msvalidate.01 tag (Bing Webmaster Tools).
   verification: {
     google: 'H8LqrkaB2XrV0IBPOYCEhmvSalvixhH1BiyejtyJgo4',
-    bing: '',
+    bing: '2338B62CD16C6DDD362F1FB6DE0EFA37',
   },
 };
 
