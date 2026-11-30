@@ -39,7 +39,9 @@ if (!(await exists(DIST))) {
 }
 
 const files = await walk(DIST);
-const htmlFiles = files.filter((f) => f.endsWith('.html'));
+// Search-engine ownership files (e.g. google<token>.html) are not pages.
+const isVerificationFile = (f) => /\/(google[0-9a-f]+|BingSiteAuth)\.(html|xml)$/.test(f);
+const htmlFiles = files.filter((f) => f.endsWith('.html') && !isVerificationFile(f));
 
 // ---- _redirects ------------------------------------------------------------
 const redirects = [];
