@@ -6,7 +6,7 @@ Order matters. The domain is at Wix until the Porkbun transfer finishes; the sit
 - [x] Wix → Domains → luigicaloi.com: transfer lock off, EPP (authorization) code requested. WHOIS shows status `ok` (unlocked).
 - [x] Porkbun: create account → **Domain Transfer** → `luigicaloi.com` + EPP code → pay (~$11, adds 1 year). Keep WHOIS privacy on.
 - [x] Approve the transfer if Wix or Porkbun emails a confirmation link (otherwise it completes automatically in up to 5 days).
-- [ ] **Fallback:** if `whois luigicaloi.com` doesn't show Porkbun by **Nov 27**, renew the domain at Wix for 1 year (the year carries over when the transfer finishes). Don't edit the domain's contact info at Wix (that triggers a 60-day transfer lock).
+- [x] ~~**Fallback:**~~ not needed. If `whois luigicaloi.com` hadn't shown Porkbun by **Nov 27**, renew the domain at Wix for 1 year (the year carries over when the transfer finishes). Don't edit the domain's contact info at Wix (that triggers a 60-day transfer lock).
 
 Check progress any time:
 ```bash
@@ -50,14 +50,14 @@ curl -sI -A GPTBot https://www.luigicaloi.com/ | grep -iE '^HTTP'
 ```
 Expect 301 → `https://www.luigicaloi.com/`, then 200, and 200 for GPTBot (not 403).
 
-## 5. Wix shutdown (only after step 4 is verified)
+## 5. Wix shutdown (safe now: step 4 verified and WHOIS shows Porkbun)
 - [ ] Cancel the Wix Premium plan (or let it expire).
 - [ ] Close the Wix account **only after** `whois` shows Porkbun as registrar.
 
 ## 6. Search engines & AI visibility
 - [ ] **Google Search Console** → Add property → **Domain** → `luigicaloi.com` → verify with the TXT record (add it in Cloudflare DNS). → Sitemaps → submit `https://www.luigicaloi.com/sitemap-index.xml`. → URL Inspection → Request indexing for `/`, `/research`, `/teaching`.
 - [ ] **Bing Webmaster Tools** → sign in → **Import from Google Search Console**. (Bing's index feeds ChatGPT search and Microsoft Copilot.)
-- [ ] Run `npm run indexnow` once the site is live.
+- [x] Run `npm run indexnow` once the site is live (done Nov 30: HTTP 202).
 - [ ] Put `https://www.luigicaloi.com` on your Google Scholar, ORCID, RePEc/IDEAS, LinkedIn and Insper profile pages, and add those profile URLs to `sameAs` in `src/data/site.ts`.
 - [ ] A month later: run the `/seo-geo` audit and GEO spot-check.
 
