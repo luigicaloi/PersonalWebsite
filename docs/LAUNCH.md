@@ -52,14 +52,14 @@ Expect 301 → `https://www.luigicaloi.com/`, then 200, and 200 for GPTBot (not 
 
 ## 5. Wix shutdown (safe now: step 4 verified and WHOIS shows Porkbun)
 - [x] Cancel the Wix Premium plan (done Nov 30).
-- [ ] Optional: close the Wix account (safe: `whois` shows Porkbun as registrar).
+- [x] Close the Wix account (done Nov 30).
 
 ## 6. Search engines & AI visibility
 - [x] **Google Search Console** (Nov 30): property `https://www.luigicaloi.com/` (URL prefix), already owned via Wix. It stays verified through the `google-site-verification` meta tag carried over from Wix (`site.verification.google` in `src/data/site.ts`; don't remove it). Submitted `sitemap-index.xml` (processed: 3 pages found; old Wix `/sitemap.xml` now 301s to it). Requested indexing for `/`, `/research`, `/teaching`; the live test fetched the new site and detected the ProfilePage structured data. `/research` and `/teaching` had never been indexed under Wix.
 - [x] **Bing Webmaster Tools** (Nov 30): site `https://www.luigicaloi.com/` added manually (the import from Google found no sites) and verified with the `msvalidate.01` meta tag (`site.verification.bing` in `src/data/site.ts`; don't remove it). Sitemap `sitemap-index.xml` submitted. Bing's index feeds ChatGPT search and Microsoft Copilot; its **AI Performance** report shows citations in AI answers.
 - [x] Run `npm run indexnow` once the site is live (done Nov 30: HTTP 202).
 - [x] Profiles ↔ site (Nov 30): Google Scholar, ORCID (`0009-0003-1422-3942`) and RePEc/IDEAS (`pbe1496`) already link to https://www.luigicaloi.com/; the site now links back to them in `sameAs` (plus Insper and LinkedIn) and declares the ORCID iD in its structured data.
-- [ ] A month later: run the `/seo-geo` audit and GEO spot-check.
+- [ ] Around Dec 30, 2026: run the `/seo-geo` audit and GEO spot-check (check that /research and /teaching are indexed; Bing AI Performance).
 
 ## Not needed
 - **Email:** the domain has no MX records, so no email to migrate. (If you ever want `@luigicaloi.com` addresses, Cloudflare Email Routing is free.)
