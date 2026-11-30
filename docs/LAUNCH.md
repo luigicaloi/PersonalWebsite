@@ -40,7 +40,7 @@ for p in /teaching-1 /items/x /_files/ugd/50b58f_caed96a1bb484ccf8dcd8a137e6090c
 - [x] Porkbun → luigicaloi.com → **Authoritative nameservers** → delete the Wix ones (`ns4.wixdns.net`, `ns5.wixdns.net`) and enter `marty.ns.cloudflare.com` and `tricia.ns.cloudflare.com`.
 - [x] Wait for Cloudflare to mark the zone **Active** (minutes to a few hours). The site switches over automatically: domains, redirect and HTTPS are already configured.
 - [x] Turn off the temporary addresses so only www.luigicaloi.com is indexed: add `"workers_dev": false` and `"preview_urls": false` to `wrangler.jsonc` and push.
-- [ ] Turn on Web Analytics for www.luigicaloi.com (free, no cookies).
+- [x] Web Analytics for luigicaloi.com (Nov 30): automatic setup. Cloudflare injects its cookie-free beacon into pages for browser visitors (plain `curl` won't show it). Dashboard: Cloudflare → Observability → Analytics → Web analytics.
 - [x] Verify (all passed Nov 30):
 ```bash
 curl -sI http://luigicaloi.com | grep -iE '^(HTTP|location)'
