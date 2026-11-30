@@ -8,3 +8,8 @@
 /_files/ugd/50b58f_4db1d4ec03294fc5bcbeba5a89138ad0.pdf   /files/papers/greener-on-the-other-side.pdf   301
 /_files/ugd/50b58f_31ff9299a0dc4148af479c832cb26a95.pdf   /files/papers/greener-on-the-other-side.pdf   301
 /_files/ugd/50b58f_6def46c6db304d1d81afad702b119709.pdf   /files/papers/with-or-without-conditions.pdf   301
+
+# Wix sitemap URLs (Google Search Console had /sitemap.xml on file since 2023).
+/sitemap.xml          /sitemap-index.xml   301
+/pages-sitemap.xml    /sitemap-index.xml   301
+/dynamic-items_*      /sitemap-index.xml   301
