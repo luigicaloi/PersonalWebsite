@@ -50,7 +50,11 @@ export const person = {
   cv: '/files/cv.pdf',
   // Profiles elsewhere (Google Scholar, ORCID, RePEc, LinkedIn, Insper page...).
   // These help search engines and AI tools know they're all the same person.
+  orcid: '0009-0003-1422-3942',
   sameAs: [
+    'https://scholar.google.com/citations?user=PqQVpeYAAAAJ',
+    'https://orcid.org/0009-0003-1422-3942',
+    'https://ideas.repec.org/f/pbe1496.html',
     'https://www.insper.edu.br/pt/docentes/luigi-beneduci-caloi',
     'https://www.linkedin.com/in/luigi-caloi/',
   ] as string[],

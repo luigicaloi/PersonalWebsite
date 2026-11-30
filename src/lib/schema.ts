@@ -43,6 +43,7 @@ export function personNode() {
       },
     },
     ...(person.sameAs.length ? { sameAs: person.sameAs } : {}),
+    ...(person.orcid ? { identifier: { '@type': 'PropertyValue', propertyID: 'ORCID', value: person.orcid } } : {}),
   };
 }
 
