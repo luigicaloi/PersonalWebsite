@@ -2,10 +2,10 @@
 
 Order matters. The domain is at Wix until the Porkbun transfer finishes; the site moves to Cloudflare; Wix is cancelled last.
 
-## 1. Domain transfer (started Nov 23, 2026)
+## 1. Domain transfer (done: Porkbun is registrar, expires Nov 29, 2027)
 - [x] Wix → Domains → luigicaloi.com: transfer lock off, EPP (authorization) code requested. WHOIS shows status `ok` (unlocked).
 - [x] Porkbun: create account → **Domain Transfer** → `luigicaloi.com` + EPP code → pay (~$11, adds 1 year). Keep WHOIS privacy on.
-- [ ] Approve the transfer if Wix or Porkbun emails a confirmation link (otherwise it completes automatically in up to 5 days).
+- [x] Approve the transfer if Wix or Porkbun emails a confirmation link (otherwise it completes automatically in up to 5 days).
 - [ ] **Fallback:** if `whois luigicaloi.com` doesn't show Porkbun by **Nov 27**, renew the domain at Wix for 1 year (the year carries over when the transfer finishes). Don't edit the domain's contact info at Wix (that triggers a 60-day transfer lock).
 
 Check progress any time:
@@ -36,12 +36,12 @@ for p in /teaching-1 /items/x /_files/ugd/50b58f_caed96a1bb484ccf8dcd8a137e6090c
 - [x] SSL/TLS → Edge Certificates → **Always Use HTTPS = on** (so `http://` is upgraded before the redirect).
 - Cloudflare nameservers for this zone: **`marty.ns.cloudflare.com`** and **`tricia.ns.cloudflare.com`**
 
-## 4. Cutover (when Porkbun shows the domain as yours)
-- [ ] Porkbun → luigicaloi.com → **Authoritative nameservers** → delete the Wix ones (`ns4.wixdns.net`, `ns5.wixdns.net`) and enter `marty.ns.cloudflare.com` and `tricia.ns.cloudflare.com`.
-- [ ] Wait for Cloudflare to mark the zone **Active** (minutes to a few hours). The site switches over automatically: domains, redirect and HTTPS are already configured.
-- [ ] Turn off the temporary addresses so only www.luigicaloi.com is indexed: add `"workers_dev": false` and `"preview_urls": false` to `wrangler.jsonc` and push.
+## 4. Cutover (done Nov 30, 2026)
+- [x] Porkbun → luigicaloi.com → **Authoritative nameservers** → delete the Wix ones (`ns4.wixdns.net`, `ns5.wixdns.net`) and enter `marty.ns.cloudflare.com` and `tricia.ns.cloudflare.com`.
+- [x] Wait for Cloudflare to mark the zone **Active** (minutes to a few hours). The site switches over automatically: domains, redirect and HTTPS are already configured.
+- [x] Turn off the temporary addresses so only www.luigicaloi.com is indexed: add `"workers_dev": false` and `"preview_urls": false` to `wrangler.jsonc` and push.
 - [ ] Turn on Web Analytics for www.luigicaloi.com (free, no cookies).
-- [ ] Verify:
+- [x] Verify (all passed Nov 30):
 ```bash
 curl -sI http://luigicaloi.com | grep -iE '^(HTTP|location)'
 curl -sI https://luigicaloi.com | grep -iE '^(HTTP|location)'

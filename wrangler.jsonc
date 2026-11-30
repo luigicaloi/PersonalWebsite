@@ -4,6 +4,10 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "luigicaloi",
   "compatibility_date": "2026-11-01",
+  // Served only at www.luigicaloi.com and luigicaloi.com (custom domains set in the dashboard).
+  // No *.workers.dev or preview URLs, so search engines see a single copy of the site.
+  "workers_dev": false,
+  "preview_urls": false,
   "assets": {
     "directory": "./dist",
     // /research serves research.html; /research.html redirects to /research.
